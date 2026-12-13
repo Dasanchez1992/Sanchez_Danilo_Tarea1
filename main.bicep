@@ -21,6 +21,14 @@ param storageSkuName string
 @description('Etiquetas de los recursos')
 param tags object
 
+@description('Nombre del contenedor privado para los documentos')
+param containerName string
+
+@description('Días que se pueden recuperar los archivos eliminados (Azure permite de 1 a 365)')
+@minValue(1)
+@maxValue(365)
+param retentionDays int
+
 // El nombre de la cuenta debe ser único en Azure y tener máximo 24 caracteres
 var storageAccountName = take('st${projectName}${environmentName}${uniqueString(resourceGroup().id)}', 24)
 
@@ -31,6 +39,16 @@ module storageAccount 'modules/storage-account.bicep' = {
     location: location
     skuName: storageSkuName
     tags: tags
+  }
+}
+
+// Nuevo para la tarea S1: soft delete y contenedor privado
+module blobSoftDelete 'modules/blob-soft-delete.bicep' = {
+  name: 'blobSoftDelete-${environmentName}'
+  params: {
+    storageAccountName: storageAccount.outputs.name
+    retentionDays: retentionDays
+    containerName: containerName
   }
 }
 

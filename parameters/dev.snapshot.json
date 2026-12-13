@@ -1,0 +1,50 @@
+{
+  "predictedResources": [
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-comandina-dev/providers/Microsoft.Storage/storageAccounts/stcomandinadevoo2euvx4vo",
+      "type": "Microsoft.Storage/storageAccounts",
+      "name": "stcomandinadevoo2euvx4vo",
+      "apiVersion": "2025-01-01",
+      "location": "eastus2",
+      "sku": {
+        "name": "Standard_LRS"
+      },
+      "kind": "StorageV2",
+      "tags": {
+        "proyecto": "comercial-andina",
+        "entorno": "dev"
+      },
+      "properties": {
+        "accessTier": "Hot",
+        "minimumTlsVersion": "TLS1_2",
+        "supportsHttpsTrafficOnly": true,
+        "allowBlobPublicAccess": false
+      }
+    },
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-comandina-dev/providers/Microsoft.Storage/storageAccounts/stcomandinadevoo2euvx4vo/blobServices/default",
+      "type": "Microsoft.Storage/storageAccounts/blobServices",
+      "name": "stcomandinadevoo2euvx4vo/default",
+      "apiVersion": "2025-01-01",
+      "properties": {
+        "deleteRetentionPolicy": {
+          "enabled": true,
+          "days": 7
+        }
+      }
+    },
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-comandina-dev/providers/Microsoft.Storage/storageAccounts/stcomandinadevoo2euvx4vo/blobServices/default/containers/documentos",
+      "type": "Microsoft.Storage/storageAccounts/blobServices/containers",
+      "name": "stcomandinadevoo2euvx4vo/default/documentos",
+      "apiVersion": "2025-01-01",
+      "properties": {
+        "publicAccess": "None"
+      }
+    }
+  ],
+  "diagnostics": [],
+  "outputs": {
+    "storageAccountName": "stcomandinadevoo2euvx4vo"
+  }
+}

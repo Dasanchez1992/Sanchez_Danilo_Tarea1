@@ -8,3 +8,7 @@ param tags = {
   proyecto: 'comercial-andina'
   entorno: 'test'
 }
+
+// Tarea S1: recuperación de archivos eliminados
+param containerName = 'documentos'
+param retentionDays = 14
