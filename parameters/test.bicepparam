@@ -11,4 +11,4 @@ param tags = {
 
 // Tarea S1: recuperación de archivos eliminados
 param containerName = 'documentos'
-param retentionDays = 14
+param retentionDays = 30
