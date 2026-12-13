@@ -3,7 +3,7 @@
 **Tarea S1 – Implementación de infraestructura reproducible con Bicep**
 Danilo Sánchez · Diplomado DevOps – UDLA
 
-**Video:** _pendiente: pegar aquí el enlace al video_
+**Video:** https://drive.google.com/file/d/1-jgga9F4cVtrbhjKNCnmpgpdjZC5Xznu/view?usp=sharing
 
 ## 1. Descripción de la solución
 
