@@ -59,6 +59,8 @@ bicep lint main.bicep                      # revisar con el linter
 ./scripts/snapshot.sh test validate        # comparar test con su referencia
 ```
 
+En Windows ejecuto estos comandos desde **Git Bash** (viene con Git para Windows), porque el script es `.sh`. Agregué un archivo `.gitattributes` para que el script se mantenga con finales de línea LF y no falle si se clona el repositorio en Windows.
+
 El snapshot necesita una suscripción, un grupo de recursos y una región para calcular el nombre de la cuenta (uso `uniqueString(resourceGroup().id)`). Como no se despliega nada, puse datos de prueba en `scripts/snapshot.sh` para no escribirlos cada vez y para que el resultado salga siempre igual.
 
 ## 5. Pasos realizados y evidencias
@@ -111,6 +113,7 @@ Cómo interpreté el resultado:
 | Agrego soft delete de blobs y contenedor privado (dev 7 días, test 14 días) con sus snapshots | `version-inicial` |
 | Cambio la retención de test a 30 días y actualizo solo el snapshot de test | `version-final` |
 | Agrego README y evidencias | |
+| Agrego .gitattributes para que el script funcione en Windows | |
 
 ## 8. Lo que aprendí
 

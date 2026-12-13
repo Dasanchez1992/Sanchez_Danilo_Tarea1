@@ -1,0 +1,2 @@
+# Uso finales de línea LF para que el script .sh funcione también en Windows (Git Bash)
+* text=auto eol=lf
