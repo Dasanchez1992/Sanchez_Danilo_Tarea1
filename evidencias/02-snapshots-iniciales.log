@@ -1,0 +1,31 @@
+Paso 2 - Generar un snapshot para cada entorno (2026-12-13 14:42)
+
+$ ./scripts/snapshot.sh dev overwrite
+OK: referencia de dev guardada en parameters/dev.snapshot.json
+(código de salida: 0)
+
+$ ./scripts/snapshot.sh test overwrite
+OK: referencia de test guardada en parameters/test.snapshot.json
+(código de salida: 0)
+
+Reviso que cada snapshot tenga la retención pedida (dev = 7, test = 14) y el contenedor privado
+
+$ grep -A3 deleteRetentionPolicy parameters/dev.snapshot.json
+        "deleteRetentionPolicy": {
+          "enabled": true,
+          "days": 7
+        }
+(código de salida: 0)
+
+$ grep -A3 deleteRetentionPolicy parameters/test.snapshot.json
+        "deleteRetentionPolicy": {
+          "enabled": true,
+          "days": 14
+        }
+(código de salida: 0)
+
+$ grep publicAccess parameters/dev.snapshot.json parameters/test.snapshot.json
+parameters/dev.snapshot.json:        "publicAccess": "None"
+parameters/test.snapshot.json:        "publicAccess": "None"
+(código de salida: 0)
+

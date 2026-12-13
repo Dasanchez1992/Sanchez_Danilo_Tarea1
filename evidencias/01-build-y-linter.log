@@ -1,0 +1,34 @@
+Paso 1 - Compilar y revisar con el linter (2026-12-13 14:42)
+
+$ bicep --version
+Bicep CLI version 0.49.2 (b34271ac51)
+(código de salida: 0)
+
+$ bicep build main.bicep
+(código de salida: 0)
+
+$ bicep lint main.bicep
+(código de salida: 0)
+
+$ bicep lint modules/storage-account.bicep
+(código de salida: 0)
+
+$ bicep lint modules/blob-soft-delete.bicep
+(código de salida: 0)
+
+$ bicep lint parameters/dev.bicepparam
+(código de salida: 0)
+
+$ bicep lint parameters/test.bicepparam
+(código de salida: 0)
+
+Prueba: ¿qué pasa si pongo 400 días? (el máximo permitido es 365)
+
+$ grep retentionDays parameters/prueba.bicepparam
+param retentionDays = 400
+(código de salida: 0)
+
+$ bicep lint parameters/prueba.bicepparam
+parameters/prueba.bicepparam(14,23) : Error BCP327: The provided value (which will always be greater than or equal to 400) is too large to assign to a target for which the maximum allowable value is 365. [https://aka.ms/bicep/core-diagnostics#BCP327]
+(código de salida: 1)
+

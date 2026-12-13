@@ -1,0 +1,32 @@
+Paso 4 - Nueva solicitud: test pasa de 14 a 30 días, dev se queda en 7 (2026-12-13 14:43)
+
+Cambio solo una línea en el archivo de parámetros de test
+
+$ git diff
+diff --git a/parameters/test.bicepparam b/parameters/test.bicepparam
+index 538a5b2..341bd43 100644
+--- a/parameters/test.bicepparam
++++ b/parameters/test.bicepparam
+@@ -11,4 +11,4 @@ param tags = {
+ 
+ // Tarea S1: recuperación de archivos eliminados
+ param containerName = 'documentos'
+-param retentionDays = 14
++param retentionDays = 30
+(código de salida: 0)
+
+Comparo con los snapshots de referencia ANTES de actualizarlos
+
+$ ./scripts/snapshot.sh test validate
+Snapshot validation failed. Expected no changes, but found the following:
+
+Scope: /subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-comandina-test
+
+  ~ Microsoft.Storage/storageAccounts/stcomandinatest5iwewqz4z/blobServices/default
+    ~ properties.deleteRetentionPolicy.days: 14 => 30
+(código de salida: 1)
+
+$ ./scripts/snapshot.sh dev validate
+OK: el snapshot de dev no tiene diferencias con la referencia
+(código de salida: 0)
+

@@ -1,0 +1,30 @@
+Paso 3 - Después del commit de la solución inicial (2026-12-13 14:42)
+
+$ git log --oneline --decorate
+e1a59e3 (HEAD -> main, tag: version-inicial) Agrego soft delete de blobs y contenedor privado (dev 7 días, test 14 días) con sus snapshots
+45b6211 Proyecto base de clase: cuenta de almacenamiento con parámetros para dev y test
+(código de salida: 0)
+
+Vuelvo a generar los snapshots para ver si salen iguales (git no debería mostrar cambios)
+
+$ ./scripts/snapshot.sh dev overwrite
+OK: referencia de dev guardada en parameters/dev.snapshot.json
+(código de salida: 0)
+
+$ ./scripts/snapshot.sh test overwrite
+OK: referencia de test guardada en parameters/test.snapshot.json
+(código de salida: 0)
+
+$ git status --short
+(código de salida: 0)
+
+Comparo los dos entornos con su referencia
+
+$ ./scripts/snapshot.sh dev validate
+OK: el snapshot de dev no tiene diferencias con la referencia
+(código de salida: 0)
+
+$ ./scripts/snapshot.sh test validate
+OK: el snapshot de test no tiene diferencias con la referencia
+(código de salida: 0)
+

@@ -1,0 +1,35 @@
+Paso 5 - Actualizo solo la referencia de test y vuelvo a validar los dos entornos (2026-12-13 14:43)
+
+$ ./scripts/snapshot.sh test overwrite
+OK: referencia de test guardada en parameters/test.snapshot.json
+(código de salida: 0)
+
+$ git status --short
+ M parameters/test.bicepparam
+ M parameters/test.snapshot.json
+(código de salida: 0)
+
+$ git diff parameters/test.snapshot.json
+diff --git a/parameters/test.snapshot.json b/parameters/test.snapshot.json
+index 804bbe8..8be3bd6 100644
+--- a/parameters/test.snapshot.json
++++ b/parameters/test.snapshot.json
+@@ -29,7 +29,7 @@
+       "properties": {
+         "deleteRetentionPolicy": {
+           "enabled": true,
+-          "days": 14
++          "days": 30
+         }
+       }
+     },
+(código de salida: 0)
+
+$ ./scripts/snapshot.sh dev validate
+OK: el snapshot de dev no tiene diferencias con la referencia
+(código de salida: 0)
+
+$ ./scripts/snapshot.sh test validate
+OK: el snapshot de test no tiene diferencias con la referencia
+(código de salida: 0)
+
