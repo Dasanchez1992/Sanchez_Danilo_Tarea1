@@ -1,0 +1,4 @@
+# Archivos JSON que genera bicep build
+main.json
+modules/*.json
+.DS_Store
