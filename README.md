@@ -35,7 +35,9 @@ flowchart LR
 ├── parameters/
 │   ├── dev.bicepparam   + dev.snapshot.json
 │   └── test.bicepparam  + test.snapshot.json
-├── scripts/snapshot.sh           # genera o compara el snapshot de un entorno
+├── scripts/
+│   ├── snapshot.sh               # genera o compara el snapshot (Linux, Mac o Git Bash)
+│   └── snapshot.ps1              # lo mismo para PowerShell en Windows
 └── evidencias/                   # salida de los comandos de cada paso
 ```
 
@@ -59,7 +61,7 @@ bicep lint main.bicep                      # revisar con el linter
 ./scripts/snapshot.sh test validate        # comparar test con su referencia
 ```
 
-En Windows ejecuto estos comandos desde **Git Bash** (viene con Git para Windows), porque el script es `.sh`. Agregué un archivo `.gitattributes` para que el script se mantenga con finales de línea LF y no falle si se clona el repositorio en Windows.
+En Windows hice una versión del script para PowerShell, `scripts/snapshot.ps1`, que se usa igual: `.\scripts\snapshot.ps1 test validate`. Si PowerShell no deja ejecutar scripts, antes se ejecuta `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass` (solo afecta a esa terminal). También agregué un archivo `.gitattributes` para que `snapshot.sh` mantenga finales de línea LF y funcione en Git Bash si se clona el repositorio en Windows.
 
 El snapshot necesita una suscripción, un grupo de recursos y una región para calcular el nombre de la cuenta (uso `uniqueString(resourceGroup().id)`). Como no se despliega nada, puse datos de prueba en `scripts/snapshot.sh` para no escribirlos cada vez y para que el resultado salga siempre igual.
 
@@ -114,6 +116,7 @@ Cómo interpreté el resultado:
 | Cambio la retención de test a 30 días y actualizo solo el snapshot de test | `version-final` |
 | Agrego README y evidencias | |
 | Agrego .gitattributes para que el script funcione en Windows | |
+| Agrego versión del script para PowerShell | |
 
 ## 8. Lo que aprendí
 
